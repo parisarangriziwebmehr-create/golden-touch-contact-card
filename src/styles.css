@@ -209,6 +209,44 @@
     transform: none;
   }
 }
+/*
+ * The gemstone ring picture that sits in the hero, below the text. Its edges
+ * melt into the dark background and it is revealed with a soft fade once the
+ * page has settled.
+ */
+@keyframes gem-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@utility hero-gem {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 50% 50%, #000 42%, transparent 84%);
+  mask-image: radial-gradient(ellipse 78% 74% at 50% 50%, #000 42%, transparent 84%);
+  animation: gem-reveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Warm glow that sits behind the ring so the gemstone reads as lit. */
+@utility gem-halo {
+  background: radial-gradient(ellipse 55% 55% at 50% 50%, color-mix(in oklab, var(--gold) 26%, transparent), transparent 72%);
+  filter: blur(26px);
+}
+
 @utility bg-gold-gradient {
   background-image: linear-gradient(120deg, var(--gold-deep), var(--gold-light) 50%, var(--gold));
 }
