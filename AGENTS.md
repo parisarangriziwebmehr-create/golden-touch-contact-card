@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the contact page's photographic hero full-width and separate from the constrained contact links; this allows branding to overlay the image without narrowing the photograph.

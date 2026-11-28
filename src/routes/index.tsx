@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import necklaceAsset from "@/assets/necklace_gold.jpg.asset.json";
 import ringAsset from "@/assets/ring_photo.jpg.asset.json";
 
 // Replace with the workshop's real details.
@@ -50,31 +49,25 @@ const actions = [
 
 function Index() {
   return (
-    <main dir="rtl" className="gold-bg relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 font-body">
-      <div
-        aria-hidden="true"
-        style={{ backgroundImage: `url(${necklaceAsset.url})` }}
-        className="necklace-top pointer-events-none absolute inset-x-0 -top-[14vh] z-0 mx-auto h-[68vh] max-h-[640px] min-h-[300px] w-full max-w-md"
-      />
-      <div className="gold-frame relative z-10 w-full max-w-md p-2">
-        <div className="relative border border-gold/30 px-6 py-10 text-center sm:px-10">
-          {["top-0 right-0","top-0 left-0","bottom-0 right-0","bottom-0 left-0"].map((p) => (
-            <span key={p} className={`absolute ${p} m-1.5 size-3 rotate-45 border border-gold`} />
-          ))}
-          <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full border border-gold/60">
+    <main dir="rtl" className="min-h-screen overflow-hidden bg-background font-body">
+      <header className="gallery-hero relative isolate flex w-full flex-col items-center justify-end overflow-hidden px-5 pb-12 text-center sm:pb-14">
+          <img
+            src={ringAsset.url}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="hero-photo pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+          />
+          <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0 -z-10" />
+          <div className="hero-lettering relative flex flex-col items-center">
+          <div className="mb-5 flex size-20 items-center justify-center rounded-full border border-gold/60 bg-background/30 backdrop-blur-sm">
             <span className="font-display text-4xl text-gold-gradient">آ</span>
           </div>
-          <p className="text-[0.7rem] tracking-[0.4em] text-gold/80">GOLD ATELIER</p>
-          <h1 className="mt-3 font-display text-3xl text-gold-gradient sm:text-4xl">{BRAND}</h1>
-
-          <div className="relative mt-5">
-            <div aria-hidden="true" className="gem-halo pointer-events-none absolute inset-5" />
-            <div
-              aria-hidden="true"
-              style={{ backgroundImage: `url(${ringAsset.url})` }}
-              className="hero-gem relative aspect-[16/9] w-full"
-            />
+          <p className="text-[0.7rem] text-gold/90">GOLD ATELIER</p>
+          <h1 className="mt-3 font-display text-4xl text-foreground sm:text-5xl">{BRAND}</h1>
           </div>
+      </header>
+      <section aria-label="راه‌های ارتباطی گالری" className="mx-auto w-full max-w-md px-6 pb-10 text-center">
           <div className="mx-auto my-5 flex items-center justify-center gap-3 text-gold">
             <span className="h-px w-12 bg-linear-to-l from-gold to-transparent" />
             <span className="size-1.5 rotate-45 bg-gold" />
@@ -82,7 +75,7 @@ function Index() {
           </div>
           <p className="text-sm leading-7 text-muted-foreground">کارگاه ساخت طلا و جواهر<br />فروش عمده و تکی</p>
 
-          <nav className="mt-9 flex flex-col gap-3">
+          <nav aria-label="تماس و شبکه‌های اجتماعی" className="mt-7 flex flex-col gap-3">
             {actions.map((a) => (
               <a
                 key={a.label}
@@ -109,8 +102,7 @@ function Index() {
             <span className="mt-0.5 text-gold"><Icon name="pin" /></span>
             <span>{ADDRESS}</span>
           </div>
-        </div>
-      </div>
+      </section>
     </main>
   );
 }

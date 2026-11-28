@@ -161,90 +161,49 @@
   }
 }
 
-@utility gold-bg {
-  background:
-    radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 60%),
-    var(--background);
-}
-@utility gold-frame {
-  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
-  background: color-mix(in oklab, var(--background) 62%, transparent);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--gold) 25%, transparent);
+/* Full-width photographic hero; branding stays above the fading image. */
+.gallery-hero {
+  height: 480px;
 }
 
-/*
- * Faded necklace picture that sits behind the top of the page and is
- * revealed with a soft fade once the page has settled.
- */
-@keyframes necklace-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-20px) scale(1.07);
-  }
-  to {
-    opacity: 0.85;
-    transform: translateY(0) scale(1);
-  }
+.hero-shade {
+  background: linear-gradient(to bottom,
+    color-mix(in oklab, var(--background) 18%, transparent) 0%,
+    color-mix(in oklab, var(--background) 28%, transparent) 36%,
+    color-mix(in oklab, var(--background) 72%, transparent) 78%,
+    var(--background) 100%);
 }
 
-@utility necklace-top {
-  background-repeat: no-repeat;
-  background-position: top center;
-  background-size: cover;
-  opacity: 0;
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 22%, transparent 88%),
-    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image:
-    linear-gradient(to bottom, #000 22%, transparent 88%),
-    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  animation: necklace-reveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    opacity: 0.85;
-    transform: none;
-  }
+.hero-lettering {
+  text-shadow: 0 2px 16px var(--background);
 }
-/*
- * The gemstone ring picture that sits in the hero, below the text. Its edges
- * melt into the dark background and it is revealed with a soft fade once the
- * page has settled.
- */
+
+@media (max-width: 640px) {
+  .gallery-hero { height: 410px; }
+}
+
 @keyframes gem-reveal {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(1.05);
+    transform: scale(1.04);
   }
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    opacity: 0.72;
+    transform: scale(1);
   }
 }
 
-@utility hero-gem {
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+@utility hero-photo {
+  object-position: center 48%;
+  filter: blur(0.7px);
   opacity: 0;
-  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 50% 50%, #000 42%, transparent 84%);
-  mask-image: radial-gradient(ellipse 78% 74% at 50% 50%, #000 42%, transparent 84%);
-  animation: gem-reveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+  animation: gem-reveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
-    opacity: 1;
+    opacity: 0.72;
     transform: none;
   }
-}
-
-/* Warm glow that sits behind the ring so the gemstone reads as lit. */
-@utility gem-halo {
-  background: radial-gradient(ellipse 55% 55% at 50% 50%, color-mix(in oklab, var(--gold) 26%, transparent), transparent 72%);
-  filter: blur(26px);
 }
 
 @utility bg-gold-gradient {
