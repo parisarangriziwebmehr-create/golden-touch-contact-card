@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import ringAsset from "@/assets/ring_photo.jpg.asset.json";
 
 // Replace with the workshop's real details.
@@ -48,15 +49,50 @@ const actions = [
 ];
 
 function Index() {
+  const photoRef = useRef<HTMLImageElement>(null);
+  const reflectionRef = useRef<HTMLDivElement>(null);
+  const [photoLoaded, setPhotoLoaded] = useState(false);
+
+  useEffect(() => {
+    const photo = photoRef.current;
+    const reflection = reflectionRef.current;
+    if (!photo || !reflection) return;
+    const positionReflection = () => {
+      if (!photo.naturalWidth || !photo.naturalHeight) return;
+      const rect = photo.getBoundingClientRect();
+      const scale = Math.max(rect.width / photo.naturalWidth, rect.height / photo.naturalHeight);
+      // The gemstone center in the original photograph, adjusted for object-cover.
+      const x = rect.left + (rect.width - photo.naturalWidth * scale) * 0.5 + photo.naturalWidth * scale * 0.645;
+      const y = rect.top + (rect.height - photo.naturalHeight * scale) * 0.48 + photo.naturalHeight * scale * 0.595;
+      reflection.style.setProperty("--reflection-x", `${x}px`);
+      reflection.style.setProperty("--reflection-y", `${y}px`);
+    };
+    positionReflection();
+    if (photo.complete && photo.naturalWidth > 0) setPhotoLoaded(true);
+    const observer = new ResizeObserver(positionReflection);
+    observer.observe(photo);
+    window.addEventListener("scroll", positionReflection, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", positionReflection);
+    };
+  }, [photoLoaded]);
+
   return (
     <main dir="rtl" className="min-h-screen overflow-hidden bg-background font-body">
+      <div ref={reflectionRef} aria-hidden="true" className={`gem-reflection pointer-events-none fixed inset-0 z-50 ${photoLoaded ? "reflection-ready" : ""}`}>
+        <span className="reflection-bloom" />
+        <span className="reflection-spark" />
+      </div>
       <header className="gallery-hero relative isolate flex w-full flex-col items-center justify-end overflow-hidden px-5 pb-12 text-center sm:pb-14">
           <img
+            ref={photoRef}
+            onLoad={() => setPhotoLoaded(true)}
             src={ringAsset.url}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
-            className="hero-photo pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+            className={`hero-photo pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover ${photoLoaded ? "photo-ready" : ""}`}
           />
           <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0 -z-10" />
           <div className="hero-lettering relative flex flex-col items-center">

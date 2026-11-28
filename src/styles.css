@@ -80,6 +80,8 @@
   --gold: oklch(0.8 0.12 85);
   --gold-light: oklch(0.92 0.08 92);
   --gold-deep: oklch(0.62 0.11 70);
+  --reflection-core: oklch(0.99 0.012 92);
+  --reflection-warm: oklch(0.94 0.055 88);
   --background: oklch(0.14 0.005 70);
   --foreground: oklch(0.94 0.02 85);
   --card: oklch(1 0 0);
@@ -185,11 +187,9 @@
 @keyframes gem-reveal {
   from {
     opacity: 0;
-    transform: scale(1.04);
   }
   to {
     opacity: 0.72;
-    transform: scale(1);
   }
 }
 
@@ -197,13 +197,73 @@
   object-position: center 48%;
   filter: blur(0.7px);
   opacity: 0;
-  animation: gem-reveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+  &.photo-ready {
+    animation: gem-reveal 0.7s ease-out both;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
     opacity: 0.72;
     transform: none;
   }
+}
+
+/* One gentle reflection, expanding from and returning to the actual gemstone. */
+.reflection-bloom,
+.reflection-spark {
+  position: absolute;
+  left: var(--reflection-x);
+  top: var(--reflection-y);
+  opacity: 0;
+}
+
+.reflection-bloom {
+  width: 240vmax;
+  height: 240vmax;
+  background: radial-gradient(circle,
+    var(--reflection-core) 0%,
+    color-mix(in oklab, var(--reflection-core) 88%, transparent) 12%,
+    color-mix(in oklab, var(--reflection-warm) 65%, transparent) 32%,
+    transparent 68%);
+  transform: translate(-50%, -50%) scale(0.004);
+}
+
+.reflection-spark {
+  width: 90px;
+  height: 90px;
+  background:
+    linear-gradient(to right, transparent 0%, var(--reflection-core) 50%, transparent 100%) center / 100% 1px no-repeat,
+    linear-gradient(to bottom, transparent 0%, var(--reflection-core) 50%, transparent 100%) center / 1px 100% no-repeat,
+    radial-gradient(circle, var(--reflection-core), transparent 32%);
+  transform: translate(-50%, -50%) rotate(18deg) scale(0.2);
+}
+
+.reflection-ready .reflection-bloom {
+  animation: gemstone-reflection 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.reflection-ready .reflection-spark {
+  animation: gemstone-spark 2s ease-out both;
+}
+
+@keyframes gemstone-reflection {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.004); }
+  16% { opacity: 0.78; transform: translate(-50%, -50%) scale(1); }
+  32% { opacity: 0.65; transform: translate(-50%, -50%) scale(1); }
+  76% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.035); }
+  90% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.006); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.002); }
+}
+
+@keyframes gemstone-spark {
+  0%, 65% { opacity: 0; transform: translate(-50%, -50%) rotate(18deg) scale(0.2); }
+  84% { opacity: 0.9; transform: translate(-50%, -50%) rotate(18deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(18deg) scale(0.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gem-reflection { display: none; }
+  .hero-photo.photo-ready { animation: none; opacity: 0.72; }
 }
 
 @utility bg-gold-gradient {
