@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import necklaceAsset from "@/assets/necklace_gold.jpg.asset.json";
-import gemAsset from "@/assets/ring_gemstone.jpg.asset.json";
+import ringAsset from "@/assets/ring_photo.jpg.asset.json";
 
 // Replace with the workshop's real details.
 const BRAND = "گالری طلای آریا";
@@ -66,6 +66,15 @@ function Index() {
           </div>
           <p className="text-[0.7rem] tracking-[0.4em] text-gold/80">GOLD ATELIER</p>
           <h1 className="mt-3 font-display text-3xl text-gold-gradient sm:text-4xl">{BRAND}</h1>
+
+          <div className="relative mt-5">
+            <div aria-hidden="true" className="gem-halo pointer-events-none absolute inset-5" />
+            <div
+              aria-hidden="true"
+              style={{ backgroundImage: `url(${ringAsset.url})` }}
+              className="hero-gem relative aspect-[16/9] w-full"
+            />
+          </div>
           <div className="mx-auto my-5 flex items-center justify-center gap-3 text-gold">
             <span className="h-px w-12 bg-linear-to-l from-gold to-transparent" />
             <span className="size-1.5 rotate-45 bg-gold" />
@@ -73,16 +82,7 @@ function Index() {
           </div>
           <p className="text-sm leading-7 text-muted-foreground">کارگاه ساخت طلا و جواهر<br />فروش عمده و تکی</p>
 
-          <div className="relative mt-6">
-            <div aria-hidden="true" className="gem-halo pointer-events-none absolute inset-5" />
-            <div
-              aria-hidden="true"
-              style={{ backgroundImage: `url(${gemAsset.url})` }}
-              className="hero-gem relative aspect-[2/1] w-full"
-            />
-          </div>
-
-          <nav className="mt-5 flex flex-col gap-3">
+          <nav className="mt-9 flex flex-col gap-3">
             {actions.map((a) => (
               <a
                 key={a.label}
