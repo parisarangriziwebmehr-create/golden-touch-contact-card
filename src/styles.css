@@ -62,6 +62,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-gold: var(--gold);
+  --font-display: "Lalezar", serif;
+  --font-body: "Vazirmatn", sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -74,18 +77,21 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --gold: oklch(0.8 0.12 85);
+  --gold-light: oklch(0.92 0.08 92);
+  --gold-deep: oklch(0.62 0.11 70);
+  --background: oklch(0.14 0.005 70);
+  --foreground: oklch(0.94 0.02 85);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
   --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary-foreground: oklch(0.16 0.01 70);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.72 0.03 80);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
@@ -153,4 +159,26 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@utility gold-bg {
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 60%),
+    var(--background);
+}
+@utility gold-frame {
+  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
+  background: color-mix(in oklab, var(--background) 85%, var(--gold) 4%);
+  box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--gold) 25%, transparent);
+}
+@utility bg-gold-gradient {
+  background-image: linear-gradient(120deg, var(--gold-deep), var(--gold-light) 50%, var(--gold));
+}
+@utility text-gold-gradient {
+  background-image: linear-gradient(120deg, var(--gold-deep), var(--gold-light) 50%, var(--gold));
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-gold {
+  box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--gold) 60%, transparent);
 }
