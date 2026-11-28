@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import necklaceAsset from "@/assets/necklace_gold.jpg.asset.json";
 
 // Replace with the workshop's real details.
 const BRAND = "گالری طلای آریا";
@@ -48,8 +49,13 @@ const actions = [
 
 function Index() {
   return (
-    <main dir="rtl" className="gold-bg flex min-h-screen items-center justify-center px-5 py-10 font-body">
-      <div className="gold-frame relative w-full max-w-md p-2">
+    <main dir="rtl" className="gold-bg relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 font-body">
+      <div
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${necklaceAsset.url})` }}
+        className="necklace-top pointer-events-none absolute inset-x-0 -top-[14vh] z-0 mx-auto h-[68vh] max-h-[640px] min-h-[300px] w-full max-w-md"
+      />
+      <div className="gold-frame relative z-10 w-full max-w-md p-2">
         <div className="relative border border-gold/30 px-6 py-10 text-center sm:px-10">
           {["top-0 right-0","top-0 left-0","bottom-0 right-0","bottom-0 left-0"].map((p) => (
             <span key={p} className={`absolute ${p} m-1.5 size-3 rotate-45 border border-gold`} />
