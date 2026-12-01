@@ -31,3 +31,4 @@ use the editor.
 
 - Keep the contact page's photographic hero full-width and separate from the constrained contact links; this allows branding to overlay the image without narrowing the photograph.
 - Anchor the entrance reflection to the loaded photo's gemstone coordinates using its object-cover geometry, and disable it for reduced motion; this keeps the light aligned across screen sizes without repeated flashes.
+- Keep approved contact destinations in a browser-safe shared module so the page and focused destination tests use the same source of truth.

@@ -1,13 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import ringAsset from "@/assets/ring_photo.jpg.asset.json";
-
-// Replace with the workshop's real details.
-const BRAND = "گالری طلای آریا";
-const PHONE = "+989120000000";
-const WHATSAPP = "989120000000";
-const INSTAGRAM = "aria.gold";
-const ADDRESS = "تهران، بازار بزرگ، پاساژ طلا، طبقه دوم";
+import logoAsset from "@/assets/ohanian-logo-gold.png.asset.json";
+import { BRAND, CONTACT } from "@/lib/contact-details";
+import { Button } from "@/components/ui/button";
+import { Mail, Youtube, Linkedin, PhoneCall } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +15,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "ساخت و فروش عمده و تکی طلا" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://golden-touch-contact-card.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://golden-touch-contact-card.lovable.app/" }],
   }),
   component: Index,
 });
@@ -33,19 +32,31 @@ const icons = {
   instagram: (
     <g fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" /></g>
   ),
-  pin: (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></g>
+  pinterest: (
+    <path fill="currentColor" d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.8.2-2.7l1.3-5.5s-.3-.6-.3-1.4c0-1.3.8-2.3 1.8-2.3.8 0 1.2.6 1.2 1.4 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.2-4.3-4.2-3 0-4.8 2.2-4.8 4.5 0 .9.3 1.9.8 2.4l.2.5-.3 1.1c0 .2-.2.3-.5.2-1.3-.6-2.1-2.4-2.1-4.3 0-3.5 2.5-6.7 7.2-6.7 3.8 0 6.8 2.7 6.8 6.3 0 3.8-2.4 6.9-5.7 6.9-1.1 0-2.1-.6-2.5-1.3l-.7 2.6c-.3 1-.9 2-1.3 2.8A10 10 0 1 0 12 2Z" />
   ),
 };
 
-function Icon({ name }: { name: keyof typeof icons }) {
+type IconName = keyof typeof icons | "email" | "youtube" | "linkedin" | "landline";
+
+function Icon({ name }: { name: IconName }) {
+  if (name === "email") return <Mail className="size-5 shrink-0" aria-hidden="true" />;
+  if (name === "youtube") return <Youtube className="size-5 shrink-0" aria-hidden="true" />;
+  if (name === "linkedin") return <Linkedin className="size-5 shrink-0" aria-hidden="true" />;
+  if (name === "landline") return <PhoneCall className="size-5 shrink-0" aria-hidden="true" />;
   return <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-hidden="true">{icons[name]}</svg>;
 }
 
-const actions = [
-  { label: "گفتگو در واتس‌اپ", sub: "پاسخ سریع", href: `https://wa.me/${WHATSAPP}`, icon: "whatsapp" as const, primary: true },
-  { label: "تماس مستقیم", sub: PHONE.replace("+98", "0"), href: `tel:${PHONE}`, icon: "phone" as const },
-  { label: "اینستاگرام", sub: `@${INSTAGRAM}`, href: `https://instagram.com/${INSTAGRAM}`, icon: "instagram" as const },
+const actions: { label: string; sub: string; href: string; icon: IconName; primary?: boolean }[] = [
+  { label: "گفتگو در واتس‌اپ", sub: "پاسخ سریع", href: CONTACT.whatsapp, icon: "whatsapp", primary: true },
+  { label: "تماس همراه", sub: CONTACT.mobile, href: `tel:${CONTACT.mobile}`, icon: "phone" },
+  { label: "تماس ثابت", sub: CONTACT.landline, href: `tel:${CONTACT.landline}`, icon: "landline" },
+  { label: "ایمیل", sub: CONTACT.email, href: `mailto:${CONTACT.email}`, icon: "email" },
+  { label: "اینستاگرام کارگاه", sub: "@ohaniangoldfactory", href: CONTACT.workshopInstagram, icon: "instagram" },
+  { label: "اینستاگرام گالری", sub: "@ohaniangold", href: CONTACT.galleryInstagram, icon: "instagram" },
+  { label: "پینترست", sub: "Pinterest", href: CONTACT.pinterest, icon: "pinterest" },
+  { label: "یوتیوب", sub: "@ohaniangold", href: CONTACT.youtube, icon: "youtube" },
+  { label: "لینکدین", sub: "LinkedIn", href: CONTACT.linkedin, icon: "linkedin" },
 ];
 
 function Index() {
@@ -96,11 +107,8 @@ function Index() {
           />
           <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0 -z-10" />
           <div className="hero-lettering relative flex flex-col items-center">
-          <div className="mb-5 flex size-20 items-center justify-center rounded-full border border-gold/60 bg-background/30 backdrop-blur-sm">
-            <span className="font-display text-4xl text-gold-gradient">آ</span>
-          </div>
-          <p className="text-[0.7rem] text-gold/90">GOLD ATELIER</p>
-          <h1 className="mt-3 font-display text-4xl text-foreground sm:text-5xl">{BRAND}</h1>
+           <img src={logoAsset.url} alt="لوگوی اوحانیان" width={500} height={224} className="mb-5 h-auto w-48 max-w-full object-contain sm:w-56" />
+           <h1 className="mt-3 font-display text-3xl text-foreground sm:text-5xl">{BRAND}</h1>
           </div>
       </header>
       <section aria-label="راه‌های ارتباطی گالری" className="mx-auto w-full max-w-md px-6 pb-10 text-center">
@@ -113,16 +121,16 @@ function Index() {
 
           <nav aria-label="تماس و شبکه‌های اجتماعی" className="mt-7 flex flex-col gap-3">
             {actions.map((a) => (
-              <a
-                key={a.label}
+              <Button asChild variant="ghost" key={a.label}
+                className={`group grid h-auto w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 whitespace-normal rounded-sm border px-5 py-4 text-right text-base transition-all duration-300 active:scale-[0.98] [&_svg]:size-5 ${
+                  a.primary
+                    ? "border-transparent bg-gold-gradient text-primary-foreground shadow-gold hover:text-primary-foreground"
+                    : "border-gold/40 text-foreground hover:border-gold hover:bg-gold/10 hover:text-foreground"
+                }`}
+              ><a
                 href={a.href}
                 target={a.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className={`group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-sm border px-5 py-4 text-right transition-all duration-300 active:scale-[0.98] ${
-                  a.primary
-                    ? "border-transparent bg-gold-gradient text-primary-foreground shadow-gold"
-                    : "border-gold/40 text-foreground hover:border-gold hover:bg-gold/10"
-                }`}
               >
                 <Icon name={a.icon} />
                 <span className="min-w-0">
@@ -130,14 +138,10 @@ function Index() {
                   <span dir="ltr" className={`block truncate text-right text-xs ${a.primary ? "opacity-80" : "text-muted-foreground"}`}>{a.sub}</span>
                 </span>
                 <span className="transition-transform group-hover:-translate-x-1">‹</span>
-              </a>
+              </a></Button>
             ))}
           </nav>
 
-          <div className="mt-8 flex items-start justify-center gap-2 text-xs leading-6 text-muted-foreground">
-            <span className="mt-0.5 text-gold"><Icon name="pin" /></span>
-            <span>{ADDRESS}</span>
-          </div>
       </section>
     </main>
   );
