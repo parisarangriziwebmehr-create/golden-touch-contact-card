@@ -82,7 +82,7 @@
   --gold-deep: oklch(0.62 0.11 70);
   --reflection-core: oklch(0.99 0.012 92);
   --reflection-warm: oklch(0.94 0.055 88);
-  --background: oklch(0.14 0.005 70);
+  --background: oklch(0.165 0.025 245);
   --foreground: oklch(0.94 0.02 85);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
