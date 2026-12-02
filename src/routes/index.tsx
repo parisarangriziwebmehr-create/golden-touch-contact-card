@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import ringAsset from "@/assets/ring_photo.jpg.asset.json";
+import heroAsset from "@/assets/ohanian-hero.jpg.asset.json";
 import logoAsset from "@/assets/ohanian-logo-gold.png.asset.json";
 import { BRAND, CONTACT } from "@/lib/contact-details";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: BRAND },
       { property: "og:description", content: "ساخت و فروش عمده و تکی طلا" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: `https://golden-touch-contact-card.lovable.app${heroAsset.url}` },
+      { name: "twitter:image", content: `https://golden-touch-contact-card.lovable.app${heroAsset.url}` },
       { property: "og:url", content: "https://golden-touch-contact-card.lovable.app/" },
     ],
     links: [{ rel: "canonical", href: "https://golden-touch-contact-card.lovable.app/" }],
@@ -72,9 +74,9 @@ function Index() {
       if (!photo.naturalWidth || !photo.naturalHeight) return;
       const rect = photo.getBoundingClientRect();
       const scale = Math.max(rect.width / photo.naturalWidth, rect.height / photo.naturalHeight);
-      // The gemstone center in the original photograph, adjusted for object-cover.
-      const x = rect.left + (rect.width - photo.naturalWidth * scale) * 0.5 + photo.naturalWidth * scale * 0.645;
-      const y = rect.top + (rect.height - photo.naturalHeight * scale) * 0.48 + photo.naturalHeight * scale * 0.595;
+      // The glowing ring center in the new photograph, adjusted for object-cover.
+      const x = rect.left + (rect.width - photo.naturalWidth * scale) * 0.5 + photo.naturalWidth * scale * 0.53;
+      const y = rect.top + (rect.height - photo.naturalHeight * scale) * 0.48 + photo.naturalHeight * scale * 0.41;
       reflection.style.setProperty("--reflection-x", `${x}px`);
       reflection.style.setProperty("--reflection-y", `${y}px`);
     };
@@ -99,7 +101,7 @@ function Index() {
           <img
             ref={photoRef}
             onLoad={() => setPhotoLoaded(true)}
-            src={ringAsset.url}
+            src={heroAsset.url}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
